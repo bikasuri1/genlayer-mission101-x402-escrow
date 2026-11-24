@@ -120,9 +120,15 @@ and are never printed or committed. Nothing here spends real money.
 - Mission 101, contribution type 41 (Projects), GenLayer portal.
 - Evidence per wallet: the deployed escrow contract (studio-contract link) +
   the demo video (hosted mp4 link) + this code.
-- Note: a public GitHub repo could not be created — the operator's GitHub
-  accounts are suspended, and creating a new account would be evasion. The
-  full documented code lives in this directory instead.
+- Note: local git repo ready in this directory (branch `main`, 35 files
+  committed, no remote yet). Push to a public GitHub repo under **bikasuri1**
+  (W1's GitHub, live and linked to the portal) once GitHub auth is available
+  (browser login or PAT) — then the video gets a permanent
+  `raw.githubusercontent.com` URL for the evidence. (The suspended GitHub
+  accounts were setyamickala / zidannabilah — NOT bikasuri1 /
+  buahkira-maker, which are live.) Until the repo is public, use a fresh
+  `muse.ai` upload URL for the video evidence — those links expire after
+  ~48h, so re-upload close to submit time.
 
 ## Logos
 
