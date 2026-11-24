@@ -1,0 +1,39 @@
+==================================================
+  x402 + GenLayer Escrow — Mission 101 demo
+  client: W1 Bikasuri1 0xA54cFB28BDfba7f8A6A0bD67B6191Cfb4356996B
+  freelancer: W2 Buahkira 0x4b026810de5a160a5F51edeA1b1cc039E57B6B23
+  scenario: good | work_url: https://jsonplaceholder.typicode.com/posts/1
+==================================================
+[x402] seller listening on http://localhost:4020/report
+
+[1] Buyer requests data (no payment yet) ...
+    -> HTTP 402 (x402 Payment Required)
+    accepts: x402 | network: genlayer-studio-next | amount: 10000000000000000 wei GEN | asset: GEN
+
+[2] Reusing deployed escrow: 0x92848f79E2b2958C7C473BF9f3C4c6796438C326
+    studio: https://studio.genlayer.com/?import-contract=0x92848f79E2b2958C7C473BF9f3C4c6796438C326
+
+[3] Escrow already in state FUNDED — skipping fund.
+
+[4] Buyer presents escrow to seller; seller serves data ...
+    -> HTTP 200
+    data id: 1 | userId: 1 | title: sunt aut facere repellat provident occaecati excep
+
+[5] Seller submits work to escrow (GenLayer LLM adjudication) ...
+    submit_work tx: 0xc55234d174a1851f20af1be3afc85c3cec7b8b7516b217fa499d40267c312e6f
+    (waiting for GenLayer consensus verdict — this takes minutes) ...
+    decision: { ...consensus reached, tx accepted... }
+    AI VERDICT: APPROVED: The submitted JSON has id 1, userId 1, a non-empty title, and a non-empty body, w...
+    escrow state: APPROVED
+
+[6] Verdict APPROVED — releasing payment to freelancer ...
+    release tx: 0xb9a180f3a5406e3cb884ebb85eca4e9a356ee8c9817c945bb2a15c48e84fec08
+
+==================================================
+  RESULT
+  escrow: 0x92848f79E2b2958C7C473BF9f3C4c6796438C326
+  scenario: good | final state: RESOLVED
+  verdict: APPROVED: The submitted JSON has id 1, userId 1, a non-empty title, and a non-empty body, which ...
+  summary: {"state": "RESOLVED", "client": "0xA54cFB28BDfba7f8A6A0bD67B6191Cfb4356996B", "freelancer": "0x4...
+==================================================
+LOG_SAVED

@@ -1,0 +1,43 @@
+==================================================
+  x402 + GenLayer Escrow — Mission 101 demo
+  client: W2 Buahkira 0x4b026810de5a160a5F51edeA1b1cc039E57B6B23
+  freelancer: W1 Bikasuri1 0xA54cFB28BDfba7f8A6A0bD67B6191Cfb4356996B
+  scenario: bad | work_url: https://jsonplaceholder.typicode.com/posts/2
+==================================================
+[x402] seller listening on http://localhost:4020/report
+
+[1] Buyer requests data (no payment yet) ...
+    -> HTTP 402 (x402 Payment Required)
+    accepts: x402 | network: genlayer-studio-next | amount: 10000000000000000 wei GEN | asset: GEN
+
+[2] Deploying X402Escrow ...
+    deploy tx: 0x4c1438860dc486314f1f928f892aafa478ddad56a5fa28bd7ed5a5e8af56092f
+    escrow contract: 0xfC5e9481bd21BaeD087988f527c43466B1A276dD
+    studio: https://studio.genlayer.com/?import-contract=0xfC5e9481bd21BaeD087988f527c43466B1A276dD
+
+[3] Buyer funds escrow with 0.01 GEN ...
+    fund tx: 0xc647f3352034c6d2a54576f44b85399fdaeb96ffa34151a9d1518c3d1b092728
+    escrow state: FUNDED
+
+[4] Buyer presents escrow to seller; seller serves data ...
+    -> HTTP 200
+    data id: 2 | userId: 1 | title: qui est esse
+
+[5] Seller submits work to escrow (GenLayer LLM adjudication) ...
+    submit_work tx: 0xf74e4a01a80791b7a3390dcd1aea963b5020b75795f945912653f3c4baf47304
+    (waiting for GenLayer consensus verdict — this takes minutes) ...
+    decision: {"hash":"0xf74e4a01a80791b7a3390dcd1aea963b5020b75795f945912653f3c4baf47304","from_address":"0xA54cFB28BDfba7f8A6A0bD67B6191Cfb4356996B","to_address":"0xfC5e9481bd21BaeD087988f527c43466B1A276dD","data":{"calldata":{"readable":"{\"\":\"submit_work\"\"args\":[\"https://jsonplaceholder.typicode.com/posts/2\",\"Delivered JSONPlaceholder post JSON as requested.\",]}"},"fee_value":379680000010352,"salt_nonce":0,"user_value":0,"valid_until":1795217880,"fee_accounting":{"sender":"0xA54cFB28BDfba7f8A6A0bD67B6191Cfb4356996B","source":"submission","status":"active","top_ups":[{"amount":379680000010352,"s
+    AI VERDICT: DISPUTED The delivered JSON contains id 2, whereas the acceptance criteria strictly require id 1.
+    escrow state: DISPUTED
+
+[6] Verdict DISPUTED — arbiter rules REFUND to client ...
+    arbiter_rule(false) tx: 0xcaca8f4a96cb1096cba1be526d3947c5d52397ef332b084fa9f3d659e3514562
+
+==================================================
+  RESULT
+  escrow: 0xfC5e9481bd21BaeD087988f527c43466B1A276dD
+  scenario: bad | final state: RESOLVED
+  verdict: DISPUTED The delivered JSON contains id 2, whereas the acceptance criteria strictly require id 1.
+  summary: {"state": "RESOLVED", "client": "0x4b026810de5a160a5F51edeA1b1cc039E57B6B23", "freelancer": "0xA54cFB28BDfba7f8A6A0bD67B6191Cfb4356996B", "arbiter": "0xA54cFB28BDfba7f8A6A0bD67B6191Cfb4356996B", "amount_wei": 10000000000000000, "work_url": "https://jsonplaceholder.typicode.com/posts/2", "claim_attempts": 0, "max_claim_attempts": 3}
+==================================================
+LOG_SAVED
