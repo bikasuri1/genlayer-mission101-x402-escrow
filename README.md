@@ -120,15 +120,13 @@ and are never printed or committed. Nothing here spends real money.
 - Mission 101, contribution type 41 (Projects), GenLayer portal.
 - Evidence per wallet: the deployed escrow contract (studio-contract link) +
   the demo video (hosted mp4 link) + this code.
-- Note: local git repo ready in this directory (branch `main`, 35 files
-  committed, no remote yet). Push to a public GitHub repo under **bikasuri1**
-  (W1's GitHub, live and linked to the portal) once GitHub auth is available
-  (browser login or PAT) — then the video gets a permanent
-  `raw.githubusercontent.com` URL for the evidence. (The suspended GitHub
-  accounts were setyamickala / zidannabilah — NOT bikasuri1 /
-  buahkira-maker, which are live.) Until the repo is public, use a fresh
-  `muse.ai` upload URL for the video evidence — those links expire after
-  ~48h, so re-upload close to submit time.
+- Note: public GitHub repo: **buahkira-maker/genlayer-mission101-x402-escrow**
+  (W2's GitHub, live and linked to the portal — the bikasuri1 repo could not
+  be pushed to with the available session, so the code lives here). The demo
+  video is at `video/demo-45s.mp4`, permanent URL:
+  `https://raw.githubusercontent.com/buahkira-maker/genlayer-mission101-x402-escrow/main/video/demo-45s.mp4`.
+  (The suspended GitHub accounts were setyamickala / zidannabilah — NOT
+  bikasuri1 / buahkira-maker, which are live.)
 
 ## Logos
 
